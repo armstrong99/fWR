@@ -1,0 +1,51 @@
+{
+  "name": "webhook-relay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#models/*": "./app/models/*.js",
+    "#services/*": "./app/services/*.js",
+    "#validators/*": "./app/validators/*.js",
+    "#start/*": "./start/*.js",
+    "#middleware/*": "./app/middleware/*.js",
+    "#controllers/*": "./app/controllers/*.js"
+  },
+  "scripts": {
+    "dev": "node --loader ts-node/esm ace serve --watch",
+    "build": "node --loader ts-node/esm ace build",
+    "start": "node bin/server.js",
+    "worker": "node bin/worker.js",
+    "migration:run": "node --loader ts-node/esm ace migration:run",
+    "migration:rollback": "node --loader ts-node/esm ace migration:rollback",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "vitest": {
+    "include": ["tests/**/*.test.ts"],
+    "exclude": ["frontend/**", "node_modules/**"]
+  },
+  "dependencies": {
+    "@adonisjs/core": "^6.12.1",
+    "@adonisjs/lucid": "^21.3.0",
+    "@vinejs/vine": "^2.1.0",
+    "bullmq": "^5.8.4",
+    "luxon": "^3.5.0",
+    "pg": "^8.12.0",
+    "pino": "^9.3.2",
+    "redis": "^6.0.0",
+    "reflect-metadata": "^0.2.2"
+  },
+  "devDependencies": {
+    "@adonisjs/assembler": "^7.7.0",
+    "@types/luxon": "^3.4.2",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.20.0",
+    "@vitest/coverage-v8": "^4.1.8",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5",
+    "vitest": "^4.1.8"
+  }
+}

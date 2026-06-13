@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "strict": true,
+    "noImplicitAny": true,
+    "skipLibCheck": true,
+    "outDir": "./build",
+    "rootDir": "./",
+    "sourceMap": true,
+    "declaration": true,
+    "paths": {
+      "#models/*": ["./app/models/*.js"],
+      "#services/*": ["./app/services/*.js"],
+      "#validators/*": ["./app/validators/*.js"],
+      "#start/*": ["./start/*.js"],
+      "#middleware/*": ["./app/middleware/*.js"],
+      "#controllers/*": ["./app/controllers/*.js"]
+    }
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules", "build", "frontend"]
+}
